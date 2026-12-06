@@ -1,0 +1,19 @@
+---
+const stats = [
+  { num: "2023", lbl: "TAHUN BERDIRI" },
+  { num: "05", lbl: "CURRENT HOLDINGS" },
+  { num: "BTC", lbl: "CORE ASSET", red: true },
+  { num: "0%", lbl: "DANA PIHAK LUAR" },
+];
+---
+
+<section class="stats">
+  {
+    stats.map((s) => (
+      <div class="rv stat">
+        <div class={`stat-num ${s.red ? "red" : ""}`}>{s.num}</div>
+        <div class="stat-lbl">{s.lbl}</div>
+      </div>
+    ))
+  }
+</section>

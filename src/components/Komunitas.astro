@@ -1,0 +1,272 @@
+---
+import { insights, pfItems } from "../data/komunitas";
+
+const ins = insights[0];
+const pfFeatured = pfItems[0];
+---
+
+<section id="komunitas" class="komunitas">
+  <div class="glw komunitas-connector" aria-hidden="true">
+    <div class="gl"></div>
+    <div class="gl-dot"></div>
+  </div>
+  <div class="komunitas-glow" aria-hidden="true"></div>
+
+  <div class="komunitas-inner">
+    <div class="section-head">
+      <div>
+        <div class="section-tag">06 &mdash; KOMUNITAS</div>
+        <h2 class="rv">
+          Insight langsung dari<br />
+          <span style="color:#FF3B41;text-shadow:0 0 40px rgba(229,38,45,.45)">Wawan Capital Office.</span>
+        </h2>
+      </div>
+      <p>Update kondisi market Bitcoin, altcoin, dan brief trading dibahas bareng di server Discord kami.</p>
+    </div>
+
+    {
+      insights.length > 1 && (
+        <div class="ins-tabs" role="tablist" aria-label="Pilih insight">
+          {insights.map((t) => (
+            <button type="button" role="tab" class="ins-tab">
+              {t.icon} | {t.channel}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="ins-grid">
+      <div class="rv spot ins-card">
+        <div class="ins-meta">
+          <span class="ins-channel">{ins.icon} | {ins.channel}</span>
+          <span>{ins.date}</span>
+        </div>
+        <h3>{ins.title}</h3>
+        <ol class="ins-points">
+          {
+            ins.points.map((t, i) => (
+              <li>
+                <span class="n">{"0" + (i + 1)}</span>
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="ins-question">{ins.question}</p>
+        <a class="btn btn-ghost" href="https://discord.gg/2AsdprCYmr" target="_blank" rel="noopener">
+          Baca lengkap di Discord
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="rv ins-shot">
+        <div class="ins-shot-glow" aria-hidden="true"></div>
+        <div class="spot ins-window">
+          <div class="ins-window-bar">
+            <div class="ins-window-dots" aria-hidden="true">
+              <span style="background:#FF5F57"></span>
+              <span style="background:#FEBC2E"></span>
+              <span style="background:#28C840"></span>
+            </div>
+            <span class="ins-window-title">Discord &middot; Wawan Capital Office &middot; # {ins.icon} | {ins.channel}</span>
+          </div>
+          <a href={ins.img} target="_blank" rel="noopener" aria-label="Buka screenshot ukuran penuh">
+            <img src={ins.img} alt={ins.alt} loading="lazy" />
+          </a>
+        </div>
+        <div class="ins-badge">
+          <div class="ins-badge-icon" aria-hidden="true">₿</div>
+          <div>
+            <div class="ins-badge-lbl">{ins.badgeLabel}</div>
+            <div class="ins-badge-val">
+              <span class="v">{ins.badgeValue}</span>
+              <span class="s">{ins.badgeSub}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="komunitas-row-head">
+      <h3 class="rv">
+        Dapatkan insight &amp;<br />
+        <span style="color:#FF3B41;text-shadow:0 0 40px rgba(229,38,45,.45)">call menarik.</span>
+      </h3>
+      <p>Setup, update posisi, sampai rekap bulanan, langsung di Discord.</p>
+    </div>
+
+    <div class="bento">
+      <a class="bt b-aave spot" href="/assets/cw/pnl-aave.webp" target="_blank" rel="noopener" aria-label="AAVE long +818% ROE, buka screenshot">
+        <div aria-hidden="true" style="position:absolute;right:-60px;top:40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(229,38,45,.35),transparent 65%)"></div>
+        <img class="bt-pnl" src="/assets/cw/c-aave.webp" alt="Kartu PnL Binance Futures AAVEUSDT long 20x +818,15%" loading="lazy" />
+        <div class="bt-body" style="padding:30px;max-width:300px">
+          <div class="bt-body-top">
+            <span class="bt-date">DISCORD &middot; 22 AGU 2026</span>
+            <span class="bt-tag">$AAVE LONG &middot; 20x</span>
+          </div>
+          <div>
+            <div class="bt-stat">+818%</div>
+            <div class="bt-stat-lbl">ROE &middot; BINANCE FUTURES</div>
+            <div class="bt-note">Entry 85,14 &rarr; close 120,11.</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="bt b-w spot" href="/assets/cw/pnl-w.webp" target="_blank" rel="noopener" aria-label="Call W naik +129%, buka screenshot">
+        <img class="bt-media bt-img" src="/assets/cw/c-w.webp" alt="Chart WUSDT 4 jam setelah call" style="object-position:60% 30%" loading="lazy" />
+        <div class="bt-fade" aria-hidden="true"></div>
+        <div class="bt-body" style="padding:26px;max-width:260px">
+          <div class="bt-body-top">
+            <span class="bt-date">DISCORD &middot; 19 OKT 2026</span>
+            <span class="bt-tag">$W</span>
+          </div>
+          <div>
+            <div class="bt-stat-sm" style="font-size:56px">+129%</div>
+            <div class="bt-note" style="margin-top:10px">Call cup and handle.</div>
+          </div>
+        </div>
+      </a>
+
+      <a
+        class="bt b-rekap spot"
+        href="/assets/cw/pnl-rekap-juni.webp"
+        target="_blank"
+        rel="noopener"
+        aria-label="Rekap trade Juni 2026: 4 TP, 2 SL, 1 cancel. Buka screenshot"
+        style="display:flex;flex-direction:column;background:linear-gradient(160deg,#2A1036,#1A0E1F 55%,#2A1712)"
+      >
+        <div class="b-rekap-img-wrap">
+          <img
+            class="bt-img"
+            src="/assets/cw/c-rekap.webp"
+            alt="Screenshot rekap trade Juni 2026 di Discord: 7 trade, 4 TP, 2 SL, 1 cancel"
+            style="display:block;width:100%;height:100%;object-fit:contain;object-position:center top;border-radius:10px"
+            loading="lazy"
+          />
+        </div>
+        <div class="b-rekap-foot">
+          <span class="bt-tag" style="background:rgba(20,11,12,.85)">REKAP JUNI</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:#4ADE80">4 TP &middot; 2 SL</span>
+        </div>
+      </a>
+
+      <a class="bt b-aster spot" href="/assets/cw/pnl-aster.webp" target="_blank" rel="noopener" aria-label="ASTER long TP 1 tercapai, buka screenshot">
+        <img
+          class="bt-img"
+          src="/assets/cw/c-aster.webp"
+          alt="Chart ASTER 15 menit, TP 1 tercapai"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%"
+          loading="lazy"
+        />
+        <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(0deg,#0E0E10 30%,rgba(14,14,16,.55) 62%,rgba(14,14,16,.1))"></div>
+        <div class="bt-body" style="padding:22px">
+          <span class="bt-tag">$ASTER LONG</span>
+          <div>
+            <div class="bt-stat-sm">TP 1 hit</div>
+            <div class="bt-note" style="margin-top:6px;font-size:13px">$0.7030 &rarr; $0.7247 &middot; 21 Okt</div>
+          </div>
+        </div>
+      </a>
+
+      <a class="bt b-sui spot" href="/assets/cw/pnl-sui-update.webp" target="_blank" rel="noopener" aria-label="SUI short dari setup sampai full TP, buka screenshot">
+        <img class="bt-media bt-img" src="/assets/cw/c-sui.webp" alt="Chart SUI 4 jam, posisi short menuju target" style="object-position:70% 40%" loading="lazy" />
+        <div class="bt-fade" aria-hidden="true"></div>
+        <div class="bt-body" style="padding:26px;max-width:300px">
+          <div class="bt-body-top">
+            <span class="bt-date">MEI &mdash; JUNI 2026</span>
+            <span class="bt-tag">$SUI SHORT &middot; RR 1:3.34</span>
+          </div>
+          <ol class="bt-list">
+            <li><span class="t">24 MEI</span>Setup, entry $1.0589</li>
+            <li><span class="t">1 JUN</span>Hampir TP, SL ke BEP</li>
+            <li class="ok"><span class="t">JUNI</span>Full TP $0.8173 &check;</li>
+          </ol>
+        </div>
+      </a>
+
+      <a class="bt b-cny spot" href="/assets/cw/pnl-cny.webp" target="_blank" rel="noopener" aria-label="Insight macro CNY IDR, buka screenshot">
+        <img class="bt-media bt-img" src="/assets/cw/c-cny.webp" alt="Chart weekly CNY/IDR break resistance" style="object-position:70% 40%" loading="lazy" />
+        <div class="bt-fade" aria-hidden="true"></div>
+        <div class="bt-body" style="padding:26px;max-width:290px">
+          <div class="bt-body-top">
+            <span class="bt-date">MACRO &middot; 27 MAR 2026</span>
+            <span class="bt-tag">CNY / IDR</span>
+          </div>
+          <div>
+            <div class="bt-headline">Yuan break resistance weekly.</div>
+            <div class="bt-note" style="margin-top:8px">Dibahas sebagai hedge rupiah.</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="komunitas-row-head">
+      <h3 class="rv">
+        Portofolio<br />
+        <span style="color:#FF3B41;text-shadow:0 0 40px rgba(229,38,45,.45)">transparan.</span>
+      </h3>
+      <p>Setiap ada perubahan alokasi, update-nya dibagikan terbuka ke member.</p>
+    </div>
+
+    <div class="pf-grid">
+      <a class="bt spot pf-feat" href={pfFeatured.img} target="_blank" rel="noopener" aria-label={`Update portofolio ${pfFeatured.date}, buka screenshot`}>
+        <div class="pf-feat-head">
+          <span class="bt-date pf-feat-date">DISCORD &middot; {pfFeatured.date}</span>
+          <span class="bt-tag pf-feat-badge">{pfFeatured.badge}</span>
+        </div>
+        <div class="pf-feat-body">
+          <img class="bt-img pf-feat-img" src={pfFeatured.img} alt={pfFeatured.alt} />
+        </div>
+        <div class="pf-feat-foot">
+          <div class="pf-feat-title">{pfFeatured.title}</div>
+          <div class="pf-feat-summary">{pfFeatured.summary}</div>
+        </div>
+      </a>
+      <div class="pf-list" role="tablist" aria-label="Riwayat update portofolio">
+        {
+          pfItems.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              class={`pf-tab ${i === 0 ? "on" : ""}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              data-img={t.img}
+              data-alt={t.alt}
+              data-date={`DISCORD · ${t.date}`}
+              data-badge={t.badge}
+              data-title={t.title}
+              data-summary={t.summary}
+            >
+              <span class="pf-prog" aria-hidden="true" />
+              <span class="pf-thumb">
+                <img src={t.img} alt="" loading="lazy" />
+              </span>
+              <span class="pf-tab-meta">
+                <span class="pf-tab-date">{t.date}</span>
+                <span class="pf-tab-title">{t.title}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="spot komunitas-cta">
+      <div class="komunitas-cta-text">Mau dapet call berikutnya?</div>
+      <a class="btn btn-red" href="https://discord.gg/2AsdprCYmr" target="_blank" rel="noopener">
+        Gabung Discord
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initPfAutoplay } from "../scripts/pfAutoplay";
+  initPfAutoplay();
+</script>

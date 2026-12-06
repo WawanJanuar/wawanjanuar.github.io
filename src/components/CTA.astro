@@ -1,15 +1,43 @@
 ---
+import { words } from "../lib/words";
+
+const close = words([
+  { t: "Believe in progress.", br: true },
+  { t: "Nothing in this world", c: "#6E6E75", br: true },
+  { t: "is instant.", c: "#FF3B41", s: "0 0 50px rgba(229,38,45,.5)" },
+]);
 ---
 
 <section class="cta">
-  <div class="wrap">
-    <h2>Believe in progress. Nothing in this world is instant.</h2>
-    <p>
-      Capital Wawan tidak membuka penggalangan dana dari pihak luar. Untuk kolaborasi bisnis
-      atau pertanyaan seputar ventures, silakan hubungi kami.
-    </p>
-    <a href="https://www.instagram.com/wawanjanuarr/" target="_blank" rel="noopener" class="cta-btn">
-      Follow IG &rarr;
+  <div class="cta-glow" aria-hidden="true"></div>
+  <div class="glw" aria-hidden="true" style="height:120px;margin-bottom:48px">
+    <div class="gl-halo"></div>
+    <div class="gl"></div>
+    <div class="gl-dot"></div>
+  </div>
+  <h2 class="sr">
+    {
+      close.map((w) => (
+        <>
+          <span class="sw" style={`color:${w.c};text-shadow:${w.s}`}>
+            {w.t}
+          </span>
+          {w.br && <br />}
+        </>
+      ))
+    }
+  </h2>
+  <p>
+    Capital Wawan tidak membuka penggalangan dana dari pihak luar. Untuk kolaborasi bisnis atau
+    pertanyaan seputar ventures, hubungi kami langsung.
+  </p>
+  <div class="cta-actions">
+    <a class="btn btn-red" href="https://www.instagram.com/wawanjanuarr/" target="_blank" rel="noopener">
+      Follow Instagram
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17L17 7M8 7h9v9"></path>
+      </svg>
     </a>
+    <a class="btn btn-ghost" href="https://discord.gg/2AsdprCYmr" target="_blank" rel="noopener">Gabung Discord</a>
   </div>
 </section>

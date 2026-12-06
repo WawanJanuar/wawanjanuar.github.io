@@ -1,4 +1,4 @@
-// Asset detail modal — opens on .asset-chip click, populated from its dataset.
+// Asset detail modal — opens on .asset click, populated from its dataset.
 // Plain DOM, no framework: matches the rest of this codebase's animation approach.
 
 let initialized = false;
@@ -63,7 +63,7 @@ export function initPortfolioModal() {
     );
   }
 
-  document.querySelectorAll<HTMLElement>(".asset-chip").forEach((chip) => {
+  document.querySelectorAll<HTMLElement>(".asset").forEach((chip) => {
     chip.addEventListener("click", () => openModal(chip));
   });
 

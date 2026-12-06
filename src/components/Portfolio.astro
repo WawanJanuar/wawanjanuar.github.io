@@ -1,30 +1,93 @@
 ---
 import { holdings } from "../data/portfolio";
-import CategoryCard from "./CategoryCard.astro";
 import AssetModal from "./AssetModal.astro";
 
 const digitalAssets = holdings.filter((h) => h.category === "Digital Asset");
 const cash = holdings.filter((h) => h.category === "Cash");
 ---
 
-<section class="section" id="portfolio">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="section-tag">03 &mdash; Portfolio</div>
-        <h2>Aset inti yang sedang dikelola</h2>
+<section id="portfolio" class="portfolio">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">03 &mdash; PORTFOLIO</div>
+      <h2 class="rv">Aset inti yang<br />sedang dikelola.</h2>
+    </div>
+    <p>
+      Posisi utama yang mencerminkan keyakinan jangka panjang kami saat ini, lintas aset kripto
+      dan cadangan tunai. Klik tiap aset untuk detailnya.
+    </p>
+  </div>
+
+  <div class="port-grid">
+    <div class="panel rv spot">
+      <div class="panel-glow" aria-hidden="true"></div>
+      <div class="panel-head">
+        <h3>Liquid Digital<br />Assets</h3>
+        <div class="panel-count">
+          <div class="num">{String(digitalAssets.length).padStart(2, "0")}</div>
+          <div class="lbl">ASET KRIPTO</div>
+        </div>
       </div>
-      <p>
-        Posisi utama yang mencerminkan keyakinan jangka panjang kami saat ini, lintas pasar
-        saham, aset kripto, dan cadangan tunai. Klik tiap aset untuk detailnya.
-      </p>
+      <div class="m-assets">
+        {
+          digitalAssets.map((h) => (
+            <button
+              type="button"
+              class="asset spot spot-sm"
+              data-symbol={h.symbol}
+              data-name={h.name}
+              data-category={h.category}
+              data-desc={h.desc}
+              data-icon={h.icon}
+              data-sparkline={h.sparkline}
+              aria-haspopup="dialog"
+            >
+              <span class="asset-glyph" style={`background:${h.bg};color:${h.fg}`}>{h.glyph}</span>
+              <span class="asset-text">
+                <span class="asset-name">{h.name}</span>
+                <span class="asset-symbol">{h.symbol}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
     </div>
 
-    <div class="category-grid">
-      <CategoryCard title="Cryptocurrency" holdings={digitalAssets} />
-      <CategoryCard title="Cash" holdings={cash} />
+    <div class="panel rv spot">
+      <div class="panel-head">
+        <h3>Cash<br />Reserve</h3>
+        <div class="panel-count">
+          <div class="num">{String(cash.length).padStart(2, "0")}</div>
+          <div class="lbl">STABLECOIN</div>
+        </div>
+      </div>
+      <div class="cash-assets">
+        {
+          cash.map((h) => (
+            <button
+              type="button"
+              class="asset spot spot-sm"
+              data-symbol={h.symbol}
+              data-name={h.name}
+              data-category={h.category}
+              data-desc={h.desc}
+              data-icon={h.icon}
+              data-sparkline={h.sparkline}
+              aria-haspopup="dialog"
+            >
+              <span class="asset-glyph" style={`background:${h.bg};color:${h.fg}`}>{h.glyph}</span>
+              <span class="asset-text">
+                <span class="asset-name">{h.name}</span>
+                <span class="asset-symbol">{h.symbol}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
     </div>
   </div>
+
+  <p class="portfolio-note">Capital Wawan adalah family office privat dan tidak membuka penggalangan dana dari pihak luar.</p>
 </section>
 
 <AssetModal />

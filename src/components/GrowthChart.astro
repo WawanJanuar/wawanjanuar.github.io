@@ -1,62 +1,75 @@
 ---
+const raw = [
+  { age: "2021", ageShort: "'21", v: 600 },
+  { age: "2022", ageShort: "'22", v: 850 },
+  { age: "2023", ageShort: "'23", v: 2850 },
+  { age: "2024", ageShort: "'24", v: 4560 },
+  { age: "2025", ageShort: "'25", v: 5700 },
+  { age: "2026", ageShort: "'26", v: 17100 },
+];
+const max = 17100;
+
+const bars = raw.map((b, i) => {
+  const last = i === raw.length - 1;
+  return {
+    ...b,
+    h: Math.max(8, Math.round((b.v / max) * 270)),
+    bg: last ? "linear-gradient(180deg, #FF4A50, #B3141A)" : "linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06))",
+    glow: last ? "0 0 50px -6px rgba(229,38,45,.7)" : "none",
+    labelColor: last ? "#FF3B41" : "#A1A1A8",
+  };
+});
 ---
 
-<section class="section" id="growth" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="section-tag">05 &mdash; Track Record</div>
-        <h2>Asset Under Management</h2>
-      </div>
-      <p>patokan kurs yang dipakai $1 = Rp17.550</p>
+<section id="growth" class="growth">
+  <div class="section-head">
+    <div>
+      <div class="section-tag">05 &mdash; TRACK RECORD</div>
+      <h2 class="rv">Asset Under<br />Management.</h2>
     </div>
-
-    <div class="ladder-wrap reveal">
-      <div class="growth-chart shimmer-card">
-        <svg id="growthSvg" viewBox="0 0 940 380" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#E8112D" stop-opacity="0.35"></stop>
-              <stop offset="100%" stop-color="#E8112D" stop-opacity="0"></stop>
-            </linearGradient>
-          </defs>
-          <line x1="0" y1="60" x2="940" y2="60" class="grid-line"></line>
-          <line x1="0" y1="140" x2="940" y2="140" class="grid-line"></line>
-          <line x1="0" y1="220" x2="940" y2="220" class="grid-line"></line>
-          <line x1="0" y1="300" x2="940" y2="300" class="grid-line"></line>
-
-          <path id="growthArea" class="growth-area" d="M0,344 L150,332 L300,300 L450,254 L600,236 L720,80 L840,190 L840,380 L0,380 Z"></path>
-          <path id="growthLine" class="growth-line" d="M0,344 L150,332 L300,300 L450,254 L600,236 L720,80 L840,190"></path>
-
-          <g class="grid-labels">
-            <text x="868" y="52" class="grid-label">$45.6K</text>
-            <text x="868" y="132" class="grid-label">$28.5K</text>
-            <text x="868" y="212" class="grid-label">$14.3K</text>
-            <text x="868" y="292" class="grid-label">$5.7K</text>
-          </g>
-
-          <g class="growth-points">
-            <circle cx="840" cy="190" r="6" class="point-pulse"></circle>
-            <circle cx="840" cy="190" r="5.5" class="point-final"></circle>
-          </g>
-        </svg>
-        <div class="growth-labels">
-          <div><span class="gl-age">15</span><span class="gl-val">&lt;$600</span></div>
-          <div><span class="gl-age">16</span><span class="gl-val">&gt;$850</span></div>
-          <div><span class="gl-age">17</span><span class="gl-val">&gt;$2,850</span></div>
-          <div><span class="gl-age">18</span><span class="gl-val">$4,560</span></div>
-          <div><span class="gl-age">19</span><span class="gl-val">$5,700</span></div>
-          <div><span class="gl-age">20</span><span class="gl-val gl-highlight">&gt;$17,100</span></div>
-        </div>
+    <div class="growth-stats">
+      <div>
+        <div class="growth-stat-num red">~28&times;</div>
+        <div class="growth-stat-lbl">2021 &rarr; 2026</div>
       </div>
-      <p class="ladder-note">
-        angka diatas merupakan pembulatan aset untuk kebutuhan ilustasi, data diambil berdasarkan hisotry nyata perjalanan wealth personal
-      </p>
+      <div>
+        <div class="growth-stat-num">&gt;$17.1K</div>
+        <div class="growth-stat-lbl">2026</div>
+      </div>
     </div>
   </div>
-</section>
 
-<script>
-  import { initGrowthReveal } from "../scripts/growthReveal";
-  initGrowthReveal();
-</script>
+  <div class="rv m-chart spot">
+    <div class="chart-bars">
+      <div class="chart-gridline" style="bottom:100px" aria-hidden="true"></div>
+      <div class="chart-gridline" style="bottom:200px" aria-hidden="true"></div>
+      <div class="chart-gridline" style="bottom:300px" aria-hidden="true"></div>
+      {
+        bars.map((b) => (
+          <div class="chart-col">
+            <div class="m-blabel" style={`color:${b.labelColor}`}>
+              <span class="lbl-full">$$</span>
+              <span class="lbl-short">$$</span>
+            </div>
+            <div class="bar" style={`height:${b.h}px;background:${b.bg};box-shadow:${b.glow}`} />
+          </div>
+        ))
+      }
+    </div>
+    <div class="chart-ages">
+      {
+        bars.map((b) => (
+          <div>
+            <span class="lbl-full">{b.age}</span>
+            <span class="lbl-short">{b.ageShort}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="growth-footer">
+    <span>Angka dibulatkan untuk ilustrasi, diambil dari history nyata perjalanan wealth personal.</span>
+    <span class="mono">KURS PATOKAN &middot; $1 = Rp17.550</span>
+  </div>
+</section>

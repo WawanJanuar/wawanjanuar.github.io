@@ -1,33 +1,40 @@
 ---
-import { holdings } from "../data/portfolio";
 ---
 
-<section class="hero">
-  <canvas id="heroNetwork" class="hero-network-bg"></canvas>
-  <div class="wrap">
-    <div class="hero-eyebrow">Family Office</div>
-    <h1>Investasi bukan tempat untuk mencari kekayaan, <em>tapi menggandakan kekayaan.</em></h1>
-    <p class="hero-sub">
-      Capital Wawan adalah merupakan office family privat yang dikelola oleh "Wawan Januar", kita berfokus pada aset yang memiliki high fundamently untuk long-term investing salah satunya yang termasuk core dalam porotofolio ini Bitcoin, ada juga beberapa second core seperti ETH, BBCA, dan BMRI, bukan hanya investing Wawan Juga active dalam day trade serta swing (aktif di komunitas discord pribadi juga)
-    </p>
-    <div class="hero-meta">
-      <div>
-        <div class="num">2023</div>
-        <div class="lbl">Tahun Berdiri</div>
-      </div>
-      <div>
-        <div class="num">{holdings.length}</div>
-        <div class="lbl">Current Holding</div>
-      </div>
-      <div>
-        <div class="num">~</div>
-        <div class="lbl">Unlimited Money</div>
-      </div>
-    </div>
+<section id="top" class="hero">
+  <div class="hero-glow-1" aria-hidden="true"></div>
+  <div class="hero-glow-2" aria-hidden="true"></div>
+
+  <h1 class="hin d1">
+    Investasi bukan tempat untuk mencari kekayaan, <span class="white">tapi</span>
+    <span class="red">menggandakan kekayaan.</span>
+  </h1>
+
+  <p class="hero-sub hin d2">
+    Family office privat yang dikelola <strong>Wawan Januar</strong>. Fokus pada aset
+    berfundamental kuat untuk jangka panjang, dengan <strong>Bitcoin sebagai core</strong>,
+    sambil tetap aktif di day trade dan swing.
+  </p>
+
+  <div class="hero-cta hin d3">
+    <a class="btn btn-red" href="#portfolio">
+      Lihat Portofolio
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </a>
+    <a class="btn btn-ghost" href="https://discord.gg/2AsdprCYmr" target="_blank" rel="noopener">Gabung Discord</a>
+  </div>
+
+  <div class="mono-wrap" aria-hidden="true">
+    <div class="dots dots-c"></div>
+    <div class="dots dots-w"></div>
+    <div class="dots dots-sheen"></div>
+  </div>
+  <div class="dust" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-scrollcue" aria-hidden="true">
+    <div class="line"></div>
+    <div class="pulse"></div>
   </div>
 </section>
-
-<script>
-  import { initHeroNetwork } from "../scripts/heroNetwork";
-  initHeroNetwork();
-</script>
